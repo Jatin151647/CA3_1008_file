@@ -2,11 +2,17 @@
    Local input: n, followed by n integers. */
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
+
+static int compareInts(const void *a, const void *b) {
+    int x = *(const int *)a, y = *(const int *)b;
+    return (x > y) - (x < y);
+}
 
 bool containsDuplicate(int *nums, int numsSize) {
-    for (int i = 0; i < numsSize; ++i)
-        for (int j = i + 1; j < numsSize; ++j)
-            if (nums[i] == nums[j]) return true;
+    qsort(nums, (size_t)numsSize, sizeof(*nums), compareInts);
+    for (int i = 1; i < numsSize; ++i)
+        if (nums[i] == nums[i - 1]) return true;
     return false;
 }
 
